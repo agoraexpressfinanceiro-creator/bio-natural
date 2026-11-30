@@ -1,0 +1,22 @@
+name: importar-site
+on:
+  push:
+    paths: ['.github/workflows/importar-site.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  importar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Baixar e extrair os arquivos do site
+        run: |
+          curl -fsSL --retry 3 -o /tmp/site.tgz "https://customer-assets-cm19k8pv.emergentagent.net/wingman/7af1d49c-a26b-4734-903d-41953747a936/attachments/c91835ebecc2417da1a1c6c6de824171_site.tar.gz"
+          echo "d75984afc9b7c3e2917d3750a758aad2019e76c784792bd448dd4e45b52c2ca7  /tmp/site.tgz" | sha256sum -c -
+          tar xzf /tmp/site.tgz -C .
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- . ':!.github'
+          git commit -m "Publicar loja Bio Natural"
+          git push
