@@ -1,2 +1,2 @@
-# bio-natural
-Bio Natural - loja de produtos naturais
+# jdla alimentos
+JDLA Alimentos - Naturais e Mercearias
